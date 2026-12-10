@@ -3557,6 +3557,7 @@ async function createChatPickerScenario(
       },
       "sessions.list": { cases: buildSessionListCases(hub.sessions, {}, hub.owners) },
       "worktrees.list": { worktrees: hub.worktrees },
+      "projects.list": { projects: hub.projects },
       "worktrees.sessionOwners": {
         sessions: hub.sessions.map((row) => ({
           requestedKey: row.key,
@@ -3566,6 +3567,7 @@ async function createChatPickerScenario(
         })),
       },
     };
+    scenario.featureMethods = [...(scenario.featureMethods ?? []), "projects.list"];
   }
   if (fixture === "inbox") {
     const mentionSenders = [

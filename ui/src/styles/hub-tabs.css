@@ -354,10 +354,48 @@
   min-width: 0;
 }
 
+@media not all and (max-width: 640px) {
+  @media (max-width: 768px),
+    (max-width: 932px) and (max-height: 500px) and (orientation: landscape) {
+    .content-header.hub-page-header--stacked.sessions-hub-header {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "title actions"
+        "tabs tabs";
+    }
+  }
+}
+
 @media (max-width: 640px) {
   :is(openclaw-sessions-page, openclaw-projects-page, openclaw-worktrees-page)
     .content-header.hub-page-header--stacked.sessions-hub-header {
     padding: 8px 16px 0;
+  }
+
+  :is(openclaw-sessions-page, openclaw-projects-page, openclaw-worktrees-page) {
+    .hub-page-header .page-subtitle {
+      display: none;
+    }
+
+    .content-header.hub-page-header--stacked.sessions-hub-header .hub-page-header__tabs {
+      min-width: 0;
+      margin-block-start: 0;
+    }
+
+    .sessions-hub-header .hub-tabs {
+      gap: 0;
+    }
+
+    .sessions-hub-header .hub-tab {
+      flex: 1 1 0;
+      justify-content: center;
+      padding: 12px 0 13px;
+      font-size: 15px;
+    }
+
+    .sessions-hub-header .hub-page-header__actions:not(:empty) {
+      margin-block-start: 21px;
+    }
   }
 
   :is(openclaw-sessions-page, openclaw-projects-page, openclaw-worktrees-page) .settings-page {

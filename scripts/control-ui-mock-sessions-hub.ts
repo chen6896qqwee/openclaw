@@ -317,8 +317,35 @@ export function buildSessionsHubFixture(now: number) {
       { removedAt: now - 5 * DAY },
     ),
   ];
+  const projects = [
+    {
+      id: "openclaw",
+      displayName: "OpenClaw",
+      repositoryIdentity: "openclaw/openclaw",
+      repoRoot: "/Users/demo/Code/openclaw",
+      originUrl: "https://github.com/openclaw/openclaw.git",
+      source: "registered" as const,
+    },
+    {
+      id: "clawhub",
+      displayName: "ClawHub",
+      repositoryIdentity: "openclaw/clawhub",
+      repoRoot: "/Users/demo/Code/clawhub",
+      originUrl: "https://github.com/openclaw/clawhub.git",
+      source: "cloned" as const,
+      agentId: "beaker",
+    },
+    {
+      id: "workspace-main",
+      displayName: "Molty workspace",
+      repoRoot: "/Users/demo/.openclaw/workspace",
+      source: "workspace" as const,
+      agentId: "main",
+    },
+  ];
   return {
     agents: AGENTS,
+    projects,
     models: [opus, sol].map(({ model, modelDisplayName, modelProvider }) => ({
       id: model,
       name: modelDisplayName,
